@@ -1,6 +1,6 @@
-# Grok Build Usage（Stream Deck プラグイン）
+# MGA Grok Build Usage（Stream Deck プラグイン）
 
-Grok Build（旧 Cursor）のプラン使用量を、Stream Deck の2つのキーに表示するプラグインです。
+**MGA Grok Build Usage** は、Grok Build（旧 Cursor）のプラン使用量を、Stream Deck の2つのキーに表示するプラグインです。
 
 | Models | Models（使用率が高いとき） | On-Demand（無効） | On-Demand（有効） |
 |:---:|:---:|:---:|:---:|
@@ -26,7 +26,7 @@ Grok Build（旧 Cursor）のプラン使用量を、Stream Deck の2つのキ�
 ## インストール
 
 1. Releases ページから `io.github.mga-ueda.grok-build-usage.streamDeckPlugin` をダウンロードして、ダブルクリックします（自分でビルドする場合は下の「ソースからビルド」を参照）。
-2. 「Grok Build Usage」カテゴリの **Models** と **On-Demand & Reset** を、2つのキーにドラッグします。
+2. 「MGA Grok Build Usage」カテゴリの **Models** と **On-Demand & Reset** を、2つのキーにドラッグします。
 3. どちらかのキーの設定画面に、セッション Cookie を貼り付けます（下記）。この設定は2つのキーで共通です。
 
 ## Cookie の取得方法
