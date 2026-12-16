@@ -1,0 +1,25 @@
+{
+	"name": "grok-build-usage",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Stream Deck plugin showing Grok Build usage on two keys",
+	"license": "MIT",
+	"author": "mga-ueda",
+	"scripts": {
+		"icons": "node scripts/make-icons.js",
+		"build": "esbuild src/plugin.ts --bundle --platform=node --target=node24 --format=esm --outfile=io.github.mga-ueda.grok-build-usage.sdPlugin/bin/plugin.js --banner:js=\"import{createRequire as __cr}from'module';const require=__cr(import.meta.url);\"",
+		"typecheck": "tsc -p .",
+		"link": "streamdeck link io.github.mga-ueda.grok-build-usage.sdPlugin",
+		"restart": "streamdeck restart io.github.mga-ueda.grok-build-usage",
+		"pack": "streamdeck pack io.github.mga-ueda.grok-build-usage.sdPlugin"
+	},
+	"dependencies": {
+		"@elgato/streamdeck": "^3.0.8"
+	},
+	"devDependencies": {
+		"@elgato/cli": "^1.10.7",
+		"@types/node": "^26.6.12",
+		"esbuild": "^0.28.2",
+		"typescript": "^7.0.2"
+	}
+}

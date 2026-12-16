@@ -1,0 +1,60 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"Name": "Grok Build Usage",
+	"Version": "0.1.0.0",
+	"Author": "mga-ueda",
+	"Description": "Shows Grok Build usage (Cursor models, other models, on-demand spend, days until reset) on two keys.",
+	"UUID": "io.github.mga-ueda.grok-build-usage",
+	"SDKVersion": 2,
+	"CodePath": "bin/plugin.js",
+	"Icon": "imgs/plugin-icon",
+	"Category": "Grok Build Usage",
+	"CategoryIcon": "imgs/plugin-icon",
+	"Nodejs": {
+		"Version": "24"
+	},
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		},
+		{
+			"Platform": "mac",
+			"MinimumVersion": "12"
+		}
+	],
+	"PropertyInspectorPath": "ui/settings.html",
+	"Actions": [
+		{
+			"UUID": "io.github.mga-ueda.grok-build-usage.usage",
+			"Name": "Models",
+			"Tooltip": "Cursor models and other models usage (%)",
+			"Icon": "imgs/action-icon",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/key"
+				}
+			]
+		},
+		{
+			"UUID": "io.github.mga-ueda.grok-build-usage.ondemand",
+			"Name": "On-Demand & Reset",
+			"Tooltip": "On-demand spend and days until reset",
+			"Icon": "imgs/action-icon",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/key"
+				}
+			]
+		}
+	]
+}
