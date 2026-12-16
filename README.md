@@ -1,77 +1,75 @@
-# Grok Build Usage (Stream Deck plugin)
+# Grok Build Usage（Stream Deck プラグイン）
 
-**English** | [日本語](README.ja.md)
+Grok Build（旧 Cursor）のプラン使用量を、Stream Deck の2つのキーに表示するプラグインです。
 
-Shows your Grok Build (formerly Cursor) plan usage on two Stream Deck keys.
-
-| Models | Models (high usage) | On-Demand (off) | On-Demand (on) |
+| Models | Models（使用率が高いとき） | On-Demand（無効） | On-Demand（有効） |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/images/models.svg" width="120" alt="Models key"> | <img src="docs/images/models-high.svg" width="120" alt="Models key, high usage"> | <img src="docs/images/on-demand-off.svg" width="120" alt="On-Demand key, disabled"> | <img src="docs/images/on-demand-on.svg" width="120" alt="On-Demand key, enabled"> |
+| <img src="docs/images/models.svg" width="120" alt="Models キー"> | <img src="docs/images/models-high.svg" width="120" alt="Models キー（使用率が高いとき）"> | <img src="docs/images/on-demand-off.svg" width="120" alt="On-Demand キー（無効）"> | <img src="docs/images/on-demand-on.svg" width="120" alt="On-Demand キー（有効）"> |
 
-*Sample values.*
+*数値は見本です。*
 
-| Key | Shows |
+| キー | 表示内容 |
 |---|---|
-| **Models** | Concentric donut. **Outer ring** = Cursor models, **inner ring** = other models. Numbers in the middle are the percentages used (top = outer, bottom = inner). |
-| **On-Demand & Reset** | On-demand spend (or `OFF`) and the number of days until the billing cycle resets. |
+| **Models** | 二重のドーナツ。**外側のリング**が Cursor モデル、**内側のリング**がその他のモデルの使用率です。中央の数字は使用率（上が外側、下が内側）です。 |
+| **On-Demand & Reset** | On-Demand の使用額（無効なら `OFF`）と、課金サイクルのリセットまでの日数です。 |
 
-Ring and number colours: green below 70 %, orange 70–89 %, red 90 % and above.
-Press a key to refresh immediately; otherwise it refreshes every 5 minutes.
+リングと数字の色は、70% 未満が緑、70〜89% が橙、90% 以上が赤です。
+キーを押すとすぐに更新します。押さなくても5分ごとに更新します。
 
-## Requirements
+## 必要なもの
 
-- Stream Deck app 7.1 or later (Windows 10+, macOS 12+)
-- A Grok Build / Cursor account you can sign in to at <https://cursor.com/dashboard>
+- Stream Deck アプリ 7.1 以降（Windows 10 以降、macOS 12 以降）
+- <https://cursor.com/dashboard> にサインインできる Grok Build / Cursor のアカウント
 
-> **Platform note:** developed and tested on Windows only. The macOS declaration is untested — reports welcome.
+> **動作確認について:** Windows でのみ開発・確認しています。macOS 対応の宣言は未検証です。動作報告をいただけると助かります。
 
-## Install
+## インストール
 
-1. Download `io.github.mga-ueda.grok-build-usage.streamDeckPlugin` from the Releases page (or build it yourself, see below) and double-click it.
-2. Drag **Models** and **On-Demand & Reset** from the *Grok Build Usage* category onto two keys.
-3. In the settings panel of either key, paste your session cookie (below). The setting is shared by both keys.
+1. Releases ページから `io.github.mga-ueda.grok-build-usage.streamDeckPlugin` をダウンロードして、ダブルクリックします（自分でビルドする場合は下の「ソースからビルド」を参照）。
+2. 「Grok Build Usage」カテゴリの **Models** と **On-Demand & Reset** を、2つのキーにドラッグします。
+3. どちらかのキーの設定画面に、セッション Cookie を貼り付けます（下記）。この設定は2つのキーで共通です。
 
-## Getting the cookie
+## Cookie の取得方法
 
-1. Sign in at <https://cursor.com/dashboard> in Chrome.
-2. Press `F12` → **Application** → **Cookies** → `https://cursor.com`.
-3. Copy the **Value** of `WorkosCursorSessionToken` and paste it into the plugin's *Cookie* field.
+1. Chrome で <https://cursor.com/dashboard> にサインインします。
+2. `F12` を押して、**Application** → **Cookies** → `https://cursor.com` を開きます。
+3. `WorkosCursorSessionToken` の **Value** をコピーして、プラグインの *Cookie* 欄に貼り付けます。
 
-When the cookie expires the key shows *Re-login*; repeat the steps above.
+Cookie の期限が切れると、キーに *Re-login* と表示されます。その場合は、上の手順をやり直してください。
 
-## ⚠️ Read this before using
+## ⚠️ 使う前に必ずお読みください
 
-- **The cookie is your login session.** Anyone who gets it can act as you on cursor.com. Never share it, never post it in an issue. The plugin stores it in Stream Deck's plugin settings on your machine (not encrypted) and sends it only to `https://cursor.com`.
-- **This uses an undocumented endpoint** (`GET https://cursor.com/api/usage-summary`), the same one the web dashboard uses. It is not an official API: it can change or disappear without notice, and using it may not be covered by the service's terms. Use at your own risk.
-- Not affiliated with or endorsed by xAI, Cursor, Anysphere or Elgato.
+- **Cookie はログイン状態そのものです。** 他の人に渡すと、その人があなたとして cursor.com を操作できてしまいます。絶対に共有せず、Issue などにも貼らないでください。プラグインは Cookie を、お使いのPC上の Stream Deck のプラグイン設定に保存します（暗号化はされません）。送信先は `https://cursor.com` だけです。
+- **公開されていないエンドポイントを使っています**（`GET https://cursor.com/api/usage-summary`）。Web ダッシュボードが使っているものと同じです。公式の API ではないので、予告なく変更・廃止されることがあります。サービスの利用規約で認められているとも限りません。自己責任でご利用ください。
+- xAI、Cursor、Anysphere、Elgato とは無関係で、各社の承認も受けていません。
 
-## Build from source
+## ソースからビルド
 
-Requires Node.js 20+ (developed on 26).
+Node.js 20 以降が必要です（開発は 26 で行っています）。
 
 ```powershell
 npm install
-npm run build        # bundles src/ -> io.github.mga-ueda.grok-build-usage.sdPlugin/bin/plugin.js
+npm run build        # src/ を io.github.mga-ueda.grok-build-usage.sdPlugin/bin/plugin.js にバンドル
 npm run typecheck
-npm run pack         # creates the .streamDeckPlugin file
+npm run pack         # .streamDeckPlugin ファイルを作成
 ```
 
-For development, link the plugin folder into Stream Deck and reload after each build:
+開発中は、プラグインのフォルダを Stream Deck にリンクして、ビルドのたびに再読み込みします。
 
 ```powershell
 npm run link
 npm run restart
 ```
 
-(If `streamdeck link` fails with `EEXIST` on Windows, create a junction instead:
-`New-Item -ItemType Junction -Path "$env:APPDATA\Elgato\StreamDeck\Plugins\io.github.mga-ueda.grok-build-usage.sdPlugin" -Target (Resolve-Path .\io.github.mga-ueda.grok-build-usage.sdPlugin)`.)
+（Windows で `streamdeck link` が `EEXIST` で失敗する場合は、代わりにジャンクションを作ります。
+`New-Item -ItemType Junction -Path "$env:APPDATA\Elgato\StreamDeck\Plugins\io.github.mga-ueda.grok-build-usage.sdPlugin" -Target (Resolve-Path .\io.github.mga-ueda.grok-build-usage.sdPlugin)`）
 
-`npm run icons` regenerates the PNG icons from `scripts/make-icons.js`.
+`npm run icons` で、`scripts/make-icons.js` から PNG アイコンを再生成できます。
 
-## Third-party
+## サードパーティ
 
-`ui/sdpi-components.js` is [sdpi-components](https://sdpi-components.dev) v4 (Corsair Memory Inc. and contributors), bundled unmodified for offline use; see the licence header at the top of that file.
+`ui/sdpi-components.js` は [sdpi-components](https://sdpi-components.dev) v4（Corsair Memory Inc. と貢献者）です。オフラインでも動くように、無改変のまま同梱しています。ライセンスは、そのファイルの先頭に書かれています。
 
-## License
+## ライセンス
 
 [MIT](LICENSE)
