@@ -72,4 +72,6 @@ npm run restart
 
 ## ライセンス
 
-[MIT](LICENSE)
+コードは [MIT](LICENSE) です。
+
+ただし、ロゴ（`assets/logo.png`、およびそこから作られる `imgs/plugin-icon*.png`）は MIT の対象外で、作者（mga-ueda）に権利があります。このロゴを、他のプロジェクトで使うことはできません。フォークして配布する場合は、ロゴを差し替えてください。

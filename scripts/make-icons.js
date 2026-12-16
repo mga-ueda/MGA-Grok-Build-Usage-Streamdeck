@@ -13,18 +13,43 @@ const RINGS = [
 ];
 const W = 12;
 
-// Generic arrow pointer (design space, tip at top-left), centred inside the inner ring.
-const POINTER = [[60, 52], [60, 92], [69, 84], [75, 98], [82, 95], [76, 81], [88, 81]];
-function inPolygon(x, y, poly) {
-	let inside = false;
-	for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-		const [xi, yi] = poly[i], [xj, yj] = poly[j];
-		if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+// Minimal PNG decoder (8-bit RGBA, non-interlaced) for assets/logo.png.
+function decodePng(buf) {
+	let p = 8, w = 0, h = 0; const idat = [];
+	while (p < buf.length) {
+		const len = buf.readUInt32BE(p), type = buf.toString("latin1", p + 4, p + 8), data = buf.subarray(p + 8, p + 8 + len);
+		if (type === "IHDR") { w = data.readUInt32BE(0); h = data.readUInt32BE(4); if (data[8] !== 8 || data[9] !== 6 || data[12] !== 0) throw new Error("logo.png must be 8-bit RGBA, non-interlaced"); }
+		if (type === "IDAT") idat.push(data);
+		p += 12 + len;
 	}
-	return inside;
+	const raw = zlib.inflateSync(Buffer.concat(idat)), stride = w * 4, px = Buffer.alloc(stride * h);
+	for (let y = 0; y < h; y++) {
+		const f = raw[y * (stride + 1)];
+		for (let i = 0; i < stride; i++) {
+			const x = raw[y * (stride + 1) + 1 + i];
+			const a = i >= 4 ? px[y * stride + i - 4] : 0, b = y ? px[(y - 1) * stride + i] : 0, c = i >= 4 && y ? px[(y - 1) * stride + i - 4] : 0;
+			let v = x;
+			if (f === 1) v += a; else if (f === 2) v += b; else if (f === 3) v += (a + b) >> 1;
+			else if (f === 4) { const pp = a + b - c, pa = Math.abs(pp - a), pb = Math.abs(pp - b), pc = Math.abs(pp - c); v += pa <= pb && pa <= pc ? a : pb <= pc ? b : c; }
+			px[y * stride + i] = v & 255;
+		}
+	}
+	return { w, h, px };
+}
+const LOGO = decodePng(fs.readFileSync(path.join(__dirname, "..", "assets", "logo.png")));
+/** Bilinear sample of the logo at (u,v) in 0..1; returns [r,g,b,a(0..1)] (straight alpha). */
+function logoAt(u, v) {
+	const { w, h, px } = LOGO, fx = Math.min(Math.max(u, 0), 1) * (w - 1), fy = Math.min(Math.max(v, 0), 1) * (h - 1);
+	const x0 = Math.floor(fx), y0 = Math.floor(fy), x1 = Math.min(x0 + 1, w - 1), y1 = Math.min(y0 + 1, h - 1), tx = fx - x0, ty = fy - y0;
+	let r = 0, g = 0, b = 0, a = 0;
+	for (const [x, y, wt] of [[x0, y0, (1 - tx) * (1 - ty)], [x1, y0, tx * (1 - ty)], [x0, y1, (1 - tx) * ty], [x1, y1, tx * ty]]) {
+		const o = (y * w + x) * 4, al = px[o + 3] / 255;
+		r += px[o] * al * wt; g += px[o + 1] * al * wt; b += px[o + 2] * al * wt; a += al * wt;
+	}
+	return a > 0 ? [r / a, g / a, b / a, a] : [0, 0, 0, 0];
 }
 
-/** style: "tile" = dark rounded tile with colour rings, "glyph" = white rings on transparent. */
+/** style: "tile" = dark rounded tile with colour rings, "glyph" = white rings on transparent, "logo" = dark tile with assets/logo.png. */
 function sample(x, y, style) {
 	// x,y in 0..144. Returns [r,g,b,a] with a in 0..1.
 	let out = [0, 0, 0, 0];
@@ -33,13 +58,19 @@ function sample(x, y, style) {
 		if (na === 0) return;
 		out = [0, 1, 2].map((i) => (c[i] * a + out[i] * oa * (1 - a)) / na).concat(na);
 	};
-	if (style === "tile") {
+	if (style === "tile" || style === "logo") {
 		const rr = 28, dx = Math.max(Math.abs(x - 72) - (72 - rr), 0), dy = Math.max(Math.abs(y - 72) - (72 - rr), 0);
 		if (dx * dx + dy * dy <= rr * rr) over(hex("#0a1128"), 1);
 		else return out;
 	}
-	// Generic arrow pointer in the middle of the rings.
-	if (inPolygon(x, y, POINTER)) over([255, 255, 255], 1);
+	if (style === "logo") {
+		const m = 20, s = 144 - 2 * m; // logo occupies the middle of the tile
+		if (x >= m && x < m + s && y >= m && y < m + s) {
+			const l = logoAt((x - m) / s, (y - m) / s);
+			if (l[3] > 0) over([l[0], l[1], l[2]], l[3]);
+		}
+		return out;
+	}
 	const d = Math.hypot(x - 72, y - 72);
 	let ang = Math.atan2(x - 72, -(y - 72)); // 0 at 12 o'clock, clockwise
 	if (ang < 0) ang += 2 * Math.PI;
@@ -77,7 +108,7 @@ function png(size, style) {
 }
 
 const dir = path.join(__dirname, "..", "io.github.mga-ueda.grok-build-usage.sdPlugin", "imgs");
-for (const [name, s, style] of [["plugin-icon", 256, "tile"], ["action-icon", 20, "glyph"], ["key", 72, "tile"]]) {
+for (const [name, s, style] of [["plugin-icon", 256, "logo"], ["action-icon", 20, "glyph"], ["key", 72, "tile"]]) {
 	fs.writeFileSync(path.join(dir, name + ".png"), png(s, style));
 	fs.writeFileSync(path.join(dir, name + "@2x.png"), png(s * 2, style));
 }
