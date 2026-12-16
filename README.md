@@ -1,5 +1,7 @@
 # Grok Build Usage (Stream Deck plugin)
 
+**English** | [日本語](README.ja.md)
+
 Shows your Grok Build (formerly Cursor) plan usage on two Stream Deck keys.
 
 | Key | Shows |
