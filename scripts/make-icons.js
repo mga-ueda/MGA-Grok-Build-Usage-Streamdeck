@@ -13,6 +13,17 @@ const RINGS = [
 ];
 const W = 12;
 
+// Generic arrow pointer (design space, tip at top-left), centred inside the inner ring.
+const POINTER = [[60, 52], [60, 92], [69, 84], [75, 98], [82, 95], [76, 81], [88, 81]];
+function inPolygon(x, y, poly) {
+	let inside = false;
+	for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+		const [xi, yi] = poly[i], [xj, yj] = poly[j];
+		if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+	}
+	return inside;
+}
+
 /** style: "tile" = dark rounded tile with colour rings, "glyph" = white rings on transparent. */
 function sample(x, y, style) {
 	// x,y in 0..144. Returns [r,g,b,a] with a in 0..1.
@@ -27,6 +38,8 @@ function sample(x, y, style) {
 		if (dx * dx + dy * dy <= rr * rr) over(hex("#0a1128"), 1);
 		else return out;
 	}
+	// Generic arrow pointer in the middle of the rings.
+	if (inPolygon(x, y, POINTER)) over([255, 255, 255], 1);
 	const d = Math.hypot(x - 72, y - 72);
 	let ang = Math.atan2(x - 72, -(y - 72)); // 0 at 12 o'clock, clockwise
 	if (ang < 0) ang += 2 * Math.PI;
