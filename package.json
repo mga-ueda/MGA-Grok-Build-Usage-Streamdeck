@@ -9,6 +9,7 @@
 		"icons": "node scripts/make-icons.js",
 		"build": "esbuild src/plugin.ts --bundle --platform=node --target=node24 --format=esm --outfile=io.github.mga-ueda.grok-build-usage.sdPlugin/bin/plugin.js --banner:js=\"import{createRequire as __cr}from'module';const require=__cr(import.meta.url);\"",
 		"typecheck": "tsc -p .",
+		"docs": "esbuild scripts/make-docs.ts --bundle --platform=node --format=cjs --outfile=.tmp/make-docs.cjs && node .tmp/make-docs.cjs",
 		"link": "streamdeck link io.github.mga-ueda.grok-build-usage.sdPlugin",
 		"restart": "streamdeck restart io.github.mga-ueda.grok-build-usage",
 		"pack": "streamdeck pack io.github.mga-ueda.grok-build-usage.sdPlugin"

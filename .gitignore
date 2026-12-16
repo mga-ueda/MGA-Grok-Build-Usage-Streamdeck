@@ -11,3 +11,4 @@ dev.local.*.sdPlugin/
 .env.*
 *.log
 .claude/
+.tmp/

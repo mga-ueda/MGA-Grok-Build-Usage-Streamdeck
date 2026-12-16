@@ -4,6 +4,12 @@
 
 Grok Build（旧 Cursor）のプラン使用量を、Stream Deck の2つのキーに表示するプラグインです。
 
+| Models | Models（使用率が高いとき） | On-Demand（無効） | On-Demand（有効） |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/images/models.svg" width="120" alt="Models キー"> | <img src="docs/images/models-high.svg" width="120" alt="Models キー（使用率が高いとき）"> | <img src="docs/images/on-demand-off.svg" width="120" alt="On-Demand キー（無効）"> | <img src="docs/images/on-demand-on.svg" width="120" alt="On-Demand キー（有効）"> |
+
+*数値は見本です。*
+
 | キー | 表示内容 |
 |---|---|
 | **Models** | 二重のドーナツ。**外側のリング**が Cursor モデル、**内側のリング**がその他のモデルの使用率です。中央の数字は使用率（上が外側、下が内側）です。 |

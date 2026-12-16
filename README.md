@@ -4,6 +4,12 @@
 
 Shows your Grok Build (formerly Cursor) plan usage on two Stream Deck keys.
 
+| Models | Models (high usage) | On-Demand (off) | On-Demand (on) |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/images/models.svg" width="120" alt="Models key"> | <img src="docs/images/models-high.svg" width="120" alt="Models key, high usage"> | <img src="docs/images/on-demand-off.svg" width="120" alt="On-Demand key, disabled"> | <img src="docs/images/on-demand-on.svg" width="120" alt="On-Demand key, enabled"> |
+
+*Sample values.*
+
 | Key | Shows |
 |---|---|
 | **Models** | Concentric donut. **Outer ring** = Cursor models, **inner ring** = other models. Numbers in the middle are the percentages used (top = outer, bottom = inner). |
