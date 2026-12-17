@@ -33,7 +33,7 @@ export function renderOnDemand(u: Usage): string {
 		? "disabled"
 		: u.onDemandLimit != null
 			? `of <tspan font-weight="700" fill="${lime}">$${Math.round(u.onDemandLimit)}</tspan> limit`
-			: `<tspan font-size="32" font-weight="700" fill="${lime}">∞</tspan>`;
+			: `<tspan dy="6" font-size="32" font-weight="700" fill="${lime}">∞</tspan>`;
 	const days = u.daysLeft < 0 ? "--" : String(u.daysLeft);
 	return wrap(`
 <text x="72" y="24" font-size="17" font-weight="700" text-anchor="middle" fill="#cbd5e1">ON-DEMAND</text>
