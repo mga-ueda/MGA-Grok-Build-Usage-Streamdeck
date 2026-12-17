@@ -3,6 +3,7 @@ import streamDeck, {
 	DidReceiveSettingsEvent,
 	KeyAction,
 	KeyDownEvent,
+	KeyUpEvent,
 	SingletonAction,
 	WillAppearEvent,
 	WillDisappearEvent,
@@ -14,8 +15,10 @@ type Global = { cookie?: string };
 type Mode = "models" | "ondemand";
 type Settings = { defaultMode?: Mode };
 const REFRESH_MS = 5 * 60 * 1000;
+const LONG_PRESS_MS = 600;
 
 const keys = new Map<string, { key: KeyAction<Settings>; mode: Mode }>();
+const holds = new Map<string, { long: boolean; timer: NodeJS.Timeout }>();
 let timer: NodeJS.Timeout | undefined;
 let inflight: Promise<void> | undefined;
 let last: { usage?: Usage; err?: string } = {};
@@ -85,12 +88,31 @@ class UsageKey extends SingletonAction<Settings> {
 		void paint(ev.action.id);
 	}
 
-	/** Press: toggle between the two views using the data already fetched. */
+	/** Press: toggle between the two views using the data already fetched. Long press: refresh. */
 	override onKeyDown(ev: KeyDownEvent<Settings>): void {
-		const k = keys.get(ev.action.id);
+		const id = ev.action.id;
+		clearTimeout(holds.get(id)?.timer);
+		const hold = {
+			long: false,
+			timer: setTimeout(() => {
+				hold.long = true;
+				void refresh().then(() => ev.action.showOk());
+			}, LONG_PRESS_MS),
+		};
+		holds.set(id, hold);
+	}
+
+	override onKeyUp(ev: KeyUpEvent<Settings>): void {
+		const id = ev.action.id;
+		const hold = holds.get(id);
+		holds.delete(id);
+		if (!hold) return;
+		clearTimeout(hold.timer);
+		if (hold.long) return;
+		const k = keys.get(id);
 		if (!k) return;
 		k.mode = k.mode === "models" ? "ondemand" : "models";
-		void paint(ev.action.id);
+		void paint(id);
 		if (!last.usage) void refresh();
 	}
 }
