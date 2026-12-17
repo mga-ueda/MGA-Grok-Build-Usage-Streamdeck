@@ -5,6 +5,12 @@
 	<script src="sdpi-components.js"></script>
 </head>
 <body>
+	<sdpi-item label="初期表示">
+		<sdpi-select setting="defaultMode" default="models">
+			<option value="models">Models（使用率）</option>
+			<option value="ondemand">On-Demand &amp; Reset</option>
+		</sdpi-select>
+	</sdpi-item>
 	<sdpi-item label="Cookie">
 		<sdpi-password global setting="cookie" placeholder="WorkosCursorSessionToken の値"></sdpi-password>
 	</sdpi-item>

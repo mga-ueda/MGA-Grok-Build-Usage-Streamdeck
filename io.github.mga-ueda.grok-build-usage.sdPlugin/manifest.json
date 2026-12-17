@@ -1,9 +1,9 @@
 {
 	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
 	"Name": "MGA Grok Build Usage",
-	"Version": "0.1.0.0",
+	"Version": "0.1.1.0",
 	"Author": "mga-ueda",
-	"Description": "MGA Grok Build Usage shows Grok Build usage (Cursor models, other models, on-demand spend, days until reset) on two keys.",
+	"Description": "MGA Grok Build Usage shows Grok Build usage (Cursor models, other models, on-demand spend, days until reset) on a key. Press the key to switch views.",
 	"UUID": "io.github.mga-ueda.grok-build-usage",
 	"SDKVersion": 2,
 	"CodePath": "bin/plugin.js",
@@ -30,22 +30,8 @@
 	"Actions": [
 		{
 			"UUID": "io.github.mga-ueda.grok-build-usage.usage",
-			"Name": "Models",
-			"Tooltip": "Cursor models and other models usage (%)",
-			"Icon": "imgs/action-icon",
-			"Controllers": [
-				"Keypad"
-			],
-			"States": [
-				{
-					"Image": "imgs/key"
-				}
-			]
-		},
-		{
-			"UUID": "io.github.mga-ueda.grok-build-usage.ondemand",
-			"Name": "On-Demand & Reset",
-			"Tooltip": "On-demand spend and days until reset",
+			"Name": "Usage",
+			"Tooltip": "Grok Build usage. Press to switch between Models and On-Demand & Reset.",
 			"Icon": "imgs/action-icon",
 			"Controllers": [
 				"Keypad"
