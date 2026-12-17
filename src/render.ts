@@ -33,12 +33,17 @@ export function renderOnDemand(u: Usage): string {
 		? "disabled"
 		: u.onDemandLimit != null
 			? `of <tspan font-weight="700" fill="${lime}">$${Math.round(u.onDemandLimit)}</tspan> limit`
-			: `<tspan dy="6" font-size="32" font-weight="700" fill="${lime}">∞</tspan>`;
+			: "";
+	// Drawn as a path (not a glyph) so it sits at the same height whatever font the renderer falls back to.
+	const infinity =
+		u.onDemandEnabled && u.onDemandLimit == null
+			? `<path d="M72 79C78 70 88 70 88 79C88 88 78 88 72 79C66 70 56 70 56 79C56 88 66 88 72 79Z" fill="none" stroke="${lime}" stroke-width="4.5" stroke-linejoin="round"/>`
+			: "";
 	const days = u.daysLeft < 0 ? "--" : String(u.daysLeft);
 	return wrap(`
 <text x="72" y="24" font-size="17" font-weight="700" text-anchor="middle" fill="#cbd5e1">ON-DEMAND</text>
 <text x="72" y="62" font-size="38" font-weight="800" text-anchor="middle" fill="${u.onDemandEnabled ? "#ff9f0a" : "#64748b"}">${value}</text>
-<text x="72" y="82" font-size="15" text-anchor="middle" fill="#94a3b8">${sub}</text>
+<text x="72" y="82" font-size="15" text-anchor="middle" fill="#94a3b8">${sub}</text>${infinity}
 <line x1="8" y1="94" x2="136" y2="94" stroke="#233a73"/>
 <text x="72" y="130" font-size="18" font-weight="700" text-anchor="middle" fill="#e2e8f0"><tspan font-size="34" font-weight="800" fill="#38bdf8">${days}</tspan> ${days === "1" ? "day" : "days"} left</text>`);
 }
