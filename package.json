@@ -1,6 +1,6 @@
 {
 	"name": "mga-grok-build-usage-streamdeck",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"private": true,
 	"description": "Stream Deck plugin showing Grok Build usage on two keys",
 	"license": "MIT",
