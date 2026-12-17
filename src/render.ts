@@ -28,7 +28,12 @@ const usd = (n: number) => `$${n.toFixed(n < 100 ? 2 : 0)}`;
 /** Button 2: on-demand spend + days until reset. */
 export function renderOnDemand(u: Usage): string {
 	const value = u.onDemandEnabled ? usd(u.onDemandUsed) : "OFF";
-	const sub = u.onDemandEnabled ? (u.onDemandLimit != null ? `of ${usd(u.onDemandLimit)} limit` : "no limit") : "disabled";
+	const lime = "#a3e635";
+	const sub = !u.onDemandEnabled
+		? "disabled"
+		: u.onDemandLimit != null
+			? `of <tspan font-weight="700" fill="${lime}">$${Math.round(u.onDemandLimit)}</tspan> limit`
+			: `<tspan font-size="32" font-weight="700" fill="${lime}">∞</tspan>`;
 	const days = u.daysLeft < 0 ? "--" : String(u.daysLeft);
 	return wrap(`
 <text x="72" y="24" font-size="17" font-weight="700" text-anchor="middle" fill="#cbd5e1">ON-DEMAND</text>

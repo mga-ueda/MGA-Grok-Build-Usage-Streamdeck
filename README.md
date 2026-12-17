@@ -2,9 +2,9 @@
 
 **MGA Grok Build Usage** は、Grok Build（旧 Cursor）のプラン使用量を、Stream Deck の1つのキーに表示するプラグインです。キーを押すと、表示を切り替えられます。
 
-| Models | Models（使用率が高いとき） | On-Demand（無効） | On-Demand（有効） |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/images/models.svg" width="120" alt="Models キー"> | <img src="docs/images/models-high.svg" width="120" alt="Models キー（使用率が高いとき）"> | <img src="docs/images/on-demand-off.svg" width="120" alt="On-Demand キー（無効）"> | <img src="docs/images/on-demand-on.svg" width="120" alt="On-Demand キー（有効）"> |
+| Models | Models（使用率が高いとき） | On-Demand（無効） | On-Demand（上限あり） | On-Demand（無制限） |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="docs/images/models.svg" width="120" alt="Models キー"> | <img src="docs/images/models-high.svg" width="120" alt="Models キー（使用率が高いとき）"> | <img src="docs/images/on-demand-off.svg" width="120" alt="On-Demand キー（無効）"> | <img src="docs/images/on-demand-on.svg" width="120" alt="On-Demand キー（上限あり）"> | <img src="docs/images/on-demand-unlimited.svg" width="120" alt="On-Demand キー（無制限）"> |
 
 *数値は見本です。*
 

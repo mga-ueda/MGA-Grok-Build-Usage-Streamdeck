@@ -15,6 +15,7 @@ const files: Record<string, string> = {
 	"models-high.svg": renderModels({ ...base, grokPct: 93, otherPct: 72 }),
 	"on-demand-off.svg": renderOnDemand(base),
 	"on-demand-on.svg": renderOnDemand({ ...base, onDemandEnabled: true, onDemandUsed: 12.5, onDemandLimit: 50, daysLeft: 9 }),
+	"on-demand-unlimited.svg": renderOnDemand({ ...base, onDemandEnabled: true, onDemandUsed: 12.5, onDemandLimit: null, daysLeft: 9 }),
 };
 for (const [name, svg] of Object.entries(files)) writeFileSync(join(dir, name), svg);
 console.log(`wrote ${Object.keys(files).length} images to ${dir}`);
