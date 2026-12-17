@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" font-family="Segoe UI, -apple-system, Helvetica Neue, Arial, sans-serif"><rect width="144" height="144" fill="#0a1128"/>
-<text x="72" y="24" font-size="17" font-weight="700" text-anchor="middle" fill="#cbd5e1">ON-DEMAND</text>
-<text x="72" y="62" font-size="38" font-weight="800" text-anchor="middle" fill="#64748b">OFF</text>
-<text x="72" y="82" font-size="15" text-anchor="middle" fill="#94a3b8">disabled</text>
-<line x1="8" y1="94" x2="136" y2="94" stroke="#233a73"/>
-<text x="72" y="130" font-size="18" font-weight="700" text-anchor="middle" fill="#e2e8f0"><tspan font-size="34" font-weight="800" fill="#38bdf8">15</tspan> days left</text></svg>
+<text x="72" y="26" font-size="18" font-weight="700" text-anchor="middle" fill="#cbd5e1">ON-DEMAND</text>
+<text x="72" y="68" font-size="38" font-weight="800" text-anchor="middle" fill="#64748b">OFF</text>
+<text x="72" y="95" font-size="17" text-anchor="middle" fill="#94a3b8">disabled</text>
+<text x="72" y="132" font-size="20" font-weight="700" text-anchor="middle" fill="#e2e8f0"><tspan font-size="38" font-weight="800" fill="#38bdf8">15</tspan> days left</text></svg>
